@@ -24,7 +24,7 @@ nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minm
 button,nav a{font:inherit;font-weight:500;color:var(--cream);background:#1a0f0acc;border:1px solid #f2c46d99;border-radius:6px;min-height:48px;padding:8px 14px;cursor:pointer;text-decoration:none;display:grid;place-items:center}
 button.main{background:var(--gold);color:#2a1705;border-color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(min-width:600px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .band{padding:40px max(16px,calc(50vw - 360px))}
 .note{color:var(--dim);font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -48,6 +48,32 @@ button.main{background:var(--gold);color:#2a1705;border-color:var(--gold)}
 .txt .say{margin:16px 0 0;color:#6b5142;font-style:italic}
 #menu .row{justify-content:center}
 #menu #all{background:var(--red);border-color:var(--red);color:#fff}
+#album{background:var(--red);text-align:center}
+#album h2{margin-bottom:10px}
+#pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:480px;margin:18px auto 0}
+#pick label{display:grid;place-items:center;min-height:64px;padding:8px 12px;border-radius:6px;font-weight:700;font-size:20px;line-height:1.15;cursor:pointer;background:var(--gold);color:#2a1705}
+#pick label:last-child{grid-column:1/-1;min-height:52px;background:#0000;color:var(--cream);border:1px solid #fbf4e6b3;font-weight:500;font-size:18px}
+#pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#pick label:focus-within{outline:3px solid var(--cream);outline-offset:3px}
+#album .small{font-size:16px;margin:14px 0 0}
+#sends{list-style:none;max-width:480px;margin:16px auto 0;padding:0;display:grid;gap:8px;text-align:left}
+#sends li{background:#0003;border-radius:4px;padding:10px 12px;font-size:17px}
+#sends i{display:block;height:6px;border-radius:3px;background:#fff3;margin-top:8px;overflow:hidden}
+#sends i::before{content:"";display:block;height:100%;width:var(--p,0%);background:var(--gold)}
+#sends button{margin-top:8px;background:#0000;border-color:#fbf4e6b3}
+#pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(min-width:600px){#pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#pics button{position:relative;display:block;padding:8px 8px 26px;background:#fff;border:0;border-radius:2px;box-shadow:0 8px 18px #3a000073}
+#pics img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd2c2}
+#pics span{position:absolute;left:0;right:0;bottom:3px;color:#4a372b;font-size:15px;line-height:20px}
+#none{background:#0003;border-radius:4px;padding:26px 18px;margin:22px 0 0}
+#view{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#120a06;color:var(--cream)}
+#view[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{display:grid;place-items:center;min-height:0;padding:8px}
+#stage img,#stage video{max-width:100%;max-height:100%;object-fit:contain;display:block;min-height:0}
+#vbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#vbar>*{padding:8px 4px;font-size:16px;text-align:center}
+#vbar a{color:var(--cream);border:1px solid #f2c46d99;border-radius:6px;min-height:48px;display:grid;place-items:center;text-decoration:none}
 #white{color-scheme:light;background:var(--cream);color:var(--ink);text-align:center}
 #white h2{margin-bottom:10px}
 #white .note{color:#6b5142}
@@ -86,7 +112,7 @@ footer{padding:22px 16px 34px;text-align:center;color:var(--dim);font-size:15px}
 <h1>Le réveillon de tonton</h1>
 <p class="day">31 décembre 2026</p>
 <img src="img/tonton.webp" width="1100" height="1370" alt="Un canard blanc coiffé d'un béret, foulard rouge au cou, attablé près de la cheminée devant des huîtres, du saucisson et une coupe de champagne">
-<nav aria-label="Rubriques"><a href="#menu">Le menu</a><a href="#white">Mister White</a><a href="#mytho">Le mytho</a></nav>
+<nav aria-label="Rubriques"><a href="#menu">Le menu</a><a href="#album">L'album photo</a><a href="#white">Mister White</a><a href="#mytho">Le mytho</a></nav>
 </header>
 <main>
 
@@ -100,6 +126,16 @@ footer{padding:22px 16px 34px;text-align:center;color:var(--dim);font-size:15px}
 <div class="intro"><h2>À table !</h2><p>Quatre services. Soulève la cloche quand le plat arrive, pas avant.</p></div>
 <div id="list"></div>
 <div class="row"><button id="all"></button></div>
+</section>
+
+<section id="album" class="band">
+<h2>L'album de la soirée</h2>
+<p>Dépose tes photos et tes vidéos ici, tout le monde les retrouvera demain.</p>
+<div id="pick"><label for="fphoto">Prendre une photo<input type="file" id="fphoto" accept="image/*" capture="environment"></label><label for="fvideo">Filmer<input type="file" id="fvideo" accept="video/*" capture="environment"></label><label for="ffile">Choisir dans mon téléphone<input type="file" id="ffile" accept="image/*,video/*" multiple></label></div>
+<p class="small">Vidéos d'une minute environ au maximum. L'album est visible par toute personne qui a l'adresse du site.</p>
+<ul id="sends" aria-live="polite"></ul>
+<p id="none">L'album est encore vide. À toi l'honneur !</p>
+<div id="pics"></div>
 </section>
 
 <section id="white" class="band">
@@ -123,6 +159,7 @@ footer{padding:22px 16px 34px;text-align:center;color:var(--dim);font-size:15px}
 </section>
 
 </main>
+<dialog id="view" aria-label="Photo ou vidéo en grand"><div id="stage"></div><div id="vbar"><button id="vprev">Avant</button><button id="vnext">Après</button><a id="vsave">Télécharger</a><button id="vclose">Fermer</button></div></dialog>
 <footer>Photos d'illustration créées par IA. Le vrai canard est en cuisine.</footer>
 <script>
 {
@@ -143,6 +180,39 @@ const menu=()=>{
  $('all').textContent=st.open.length===MENU.length?'Remettre les cloches':'Voir tout le menu'};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.open.push(+b.dataset.i);save();menu()};
 $('all').onclick=()=>{st.open=st.open.length===MENU.length?[]:MENU.map((_,i)=>i);save();menu()};
+
+// Album : fichiers stockés chez Cloudinary, sans secret dans cette page
+const CLOUD='zl8jhaht',PRESET='tonton',TAG=location.hostname==='localhost'?'essai':'reveillon2026';
+const shots=new Map();let order=[],cur=0;
+const url=(x,t,ext)=>`https://res.cloudinary.com/${CLOUD}/${x.kind}/upload/${t?t+'/':''}v${+x.version}/${encodeURIComponent(x.public_id)}.${ext}`;
+const ext=x=>String(x.format||'jpg').replace(/[^a-z0-9]/gi,'');
+const keep=(x,kind)=>{if(x.public_id)shots.set(kind+x.public_id,{kind,public_id:x.public_id,version:x.version,format:x.format,at:x.created_at})};
+let drawn='';
+const pics=()=>{order=[...shots.values()].sort((a,b)=>a.at<b.at?1:-1);const k=order.map(x=>x.public_id).join();$('none').hidden=order.length>0;if(k===drawn)return;drawn=k;
+ $('pics').replaceChildren(...order.map((x,i)=>{const b=document.createElement('button'),m=document.createElement('img'),t=document.createElement('span'),h=new Date(x.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':','h'),v=x.kind==='video';
+  m.loading='lazy';m.alt='';m.src=v?url(x,'so_0,c_fill,w_500,h_500,q_auto,f_jpg','jpg'):url(x,'c_fill,g_auto,w_500,h_500,q_auto,f_auto',ext(x));t.textContent=v?`Vidéo, ${h}`:h;b.setAttribute('aria-label',`Ouvrir la ${v?'vidéo':'photo'} de ${h}`);b.append(m,t);b.onclick=()=>{cur=x;show()};return b}))};
+const load=async()=>{await Promise.all(['image','video'].map(async k=>{try{const q=await fetch(`https://res.cloudinary.com/${CLOUD}/${k}/list/${TAG}.json`);if(q.ok)(await q.json()).resources.forEach(x=>keep(x,k))}catch(e){}}));pics()};
+const show=()=>{const x=cur,v=x.kind==='video',m=document.createElement(v?'video':'img');
+ if(v){m.controls=true;m.playsInline=true;m.autoplay=true;m.poster=url(x,'so_0,c_limit,w_1080,q_auto,f_jpg','jpg');m.src=url(x,'c_limit,w_1080,h_1080,vc_h264,q_auto','mp4');m.onerror=()=>{m.onerror=null;m.src=url(x,'',ext(x))}}
+ else{m.alt='Photo de la soirée';m.src=url(x,'c_limit,w_1800,h_1800,q_auto,f_auto',ext(x))}
+ $('stage').replaceChildren(m);$('vsave').href=url(x,'fl_attachment',ext(x));if(!$('view').open)$('view').showModal()};
+const step=d=>{const i=order.indexOf(cur)<0?order.findIndex(x=>x.public_id===cur.public_id):order.indexOf(cur);cur=order[(i+d+order.length)%order.length];show()};
+$('vprev').onclick=()=>step(-1);$('vnext').onclick=()=>step(1);$('vclose').onclick=()=>$('view').close();
+$('view').onclose=()=>$('stage').replaceChildren();
+$('view').onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+const shrink=async f=>{if(!f.type.startsWith('image/')||f.type==='image/gif')return f;try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),z=Math.min(1,2560/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*z);c.height=Math.round(b.height*z);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return await new Promise(ok=>c.toBlob(o=>ok(o||f),'image/jpeg',.86))}catch(e){return f}};
+let line=Promise.resolve();
+const send=f=>{const li=document.createElement('li'),t=document.createElement('span'),bar=document.createElement('i');li.append(t,bar);$('sends').append(li);const name=f.type.startsWith('video/')?'Vidéo':'Photo';t.textContent=`${name} en attente…`;
+ const fail=(m,again)=>{t.textContent=m;bar.remove();const b=document.createElement('button');b.textContent=again?'Réessayer':"D'accord";b.onclick=()=>{li.remove();if(again)send(f)};li.append(b)};
+ if(name==='Vidéo'&&f.size>1e8)return fail('Cette vidéo est trop lourde (100 Mo maximum). Essaie une minute ou moins.',false);
+ line=line.then(async()=>{const o=await shrink(f);if(name==='Photo'&&o.size>1e7)return fail('Cette photo est trop lourde (10 Mo maximum).',false);
+  await new Promise(end=>{const x=new XMLHttpRequest(),d=new FormData();d.append('upload_preset',PRESET);d.append('tags',TAG);d.append('file',o,name==='Vidéo'?(f.name||'video.mp4'):o===f?f.name:'photo.jpg');
+   x.open('POST',`https://api.cloudinary.com/v1_1/${CLOUD}/${name==='Vidéo'?'video':'image'}/upload`);
+   x.upload.onprogress=e=>{const p=Math.round(e.loaded/e.total*100);bar.style.setProperty('--p',p+'%');t.textContent=p<100?`${name} : envoi ${p} %`:`${name} : presque fini…`};
+   x.onload=()=>{let a={};try{a=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&a.public_id){keep(a,a.resource_type==='video'?'video':'image');pics();t.textContent=`${name} ajoutée à l'album !`;bar.remove();setTimeout(()=>li.remove(),4000)}else fail(`${name} refusée par l'album.`,true);end()};
+   x.onerror=()=>{fail("L'envoi a échoué. Vérifie le réseau.",true);end()};x.send(d)})})};
+for(const i of['fphoto','fvideo','ffile'])$(i).onchange=e=>{[...e.target.files].forEach(send);e.target.value=''};
+load();setInterval(()=>{if(!document.hidden)load()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 
 const PAIRS=[["Cassoulet","Choucroute"],["Foie gras","Pâté"],["Béret","Casquette"],["Rugby","Football"],["Champagne","Cidre"],["Huître","Moule"],["Pétanque","Bowling"],["Langouste","Crevette"],["Galette des rois","Bûche de Noël"],["Armagnac","Calvados"],["Saucisson","Chorizo"],["Tonton","Papi"],["Chocolatine","Croissant"],["Camping","Hôtel"],["Toulouse","Bordeaux"],["Baguette","Brioche"],["Tracteur","Camion"],["Canard","Poulet"],["Belle-mère","Voisine"],["Apéro","Goûter"],["Raclette","Fondue"],["Sieste","Grasse matinée"],["Accordéon","Guitare"],["Feu d'artifice","Pétard"],["Moustache","Barbe"],["2 CV","4L"],["Slip","Caleçon"],["Gueule de bois","Mal de mer"],["Karaoké","Chorale"],["Barbecue","Plancha"]];
 const rnd=n=>Math.floor(Math.random()*n);
