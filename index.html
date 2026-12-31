@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
@@ -105,9 +105,20 @@ footer{padding:22px 16px 34px;text-align:center;color:var(--dim);font-size:15px}
 .conf{position:fixed;top:-24px;width:11px;height:18px;pointer-events:none;z-index:9;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),108vh) rotate(900deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.conf{display:none}}
+.locked header,.locked main,.locked footer{display:none}
+#gate{display:none}
+.locked #gate{display:grid;align-content:end;justify-items:center;min-height:100svh;padding:28px 20px max(36px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(#1a0f0a99,#1a0f0a00 26%,#1a0f0a00 40%,#1a0f0af2 68%,#1a0f0a),url(img/tonton.webp) 50% 0/auto 78svh no-repeat}
+#gate h1{font-size:clamp(38px,11vw,60px)}
+#gate p{margin:12px 0 0}
+#gate div{display:grid;gap:10px;width:min(100%,340px);margin-top:18px}
+#gate input{font:inherit;font-size:22px;text-align:center;min-height:54px;width:100%;padding:8px 14px;border-radius:6px;border:1px solid var(--gold);background:var(--cream);color:var(--ink);color-scheme:light}
+#gate button{min-height:54px;font-size:20px;font-weight:700}
+#gate #gmsg{min-height:27px;color:var(--gold);font-weight:500}
 </style>
+<script>try{if(/^r[0-9a-f]{32}$/.test(localStorage.getItem('reveillon-acces')))document.documentElement.classList.remove('locked')}catch(e){}</script>
 </head>
 <body>
+<form id="gate"><h1>Le réveillon de tonton</h1><p>Le mot de passe est à demander à table.</p><div><input id="gpass" aria-label="Mot de passe" placeholder="Mot de passe" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="main">Entrer</button></div><p id="gmsg" role="status"></p></form>
 <header>
 <h1>Le réveillon de tonton</h1>
 <p class="day">31 décembre 2026</p>
@@ -182,7 +193,7 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.open.pu
 $('all').onclick=()=>{st.open=st.open.length===MENU.length?[]:MENU.map((_,i)=>i);save();menu()};
 
 // Album : fichiers stockés chez Cloudinary, sans secret dans cette page
-const CLOUD='zl8jhaht',PRESET='tonton',TAG=location.hostname==='localhost'?'essai':'reveillon2026';
+const CLOUD='zl8jhaht',PRESET='tonton';let TAG='';
 const shots=new Map();let order=[],cur=0;
 const url=(x,t,ext)=>`https://res.cloudinary.com/${CLOUD}/${x.kind}/upload/${t?t+'/':''}v${+x.version}/${encodeURIComponent(x.public_id)}.${ext}`;
 const ext=x=>String(x.format||'jpg').replace(/[^a-z0-9]/gi,'');
@@ -212,7 +223,15 @@ const send=f=>{const li=document.createElement('li'),t=document.createElement('s
    x.onload=()=>{let a={};try{a=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&a.public_id){keep(a,a.resource_type==='video'?'video':'image');pics();t.textContent=`${name} ajoutée à l'album !`;bar.remove();setTimeout(()=>li.remove(),4000)}else fail(`${name} refusée par l'album.`,true);end()};
    x.onerror=()=>{fail("L'envoi a échoué. Vérifie le réseau.",true);end()};x.send(d)})})};
 for(const i of['fphoto','fvideo','ffile'])$(i).onchange=e=>{[...e.target.files].forEach(send);e.target.value=''};
-load();setInterval(()=>{if(!document.hidden)load()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+// Entrée : l'étiquette de l'album est calculée à partir du mot de passe, qui n'est écrit nulle part ici
+const CHECK='1e4515dbe6b7e7a30f26edea7dbeb20e',enter=t=>{TAG=(location.hostname==='localhost'?'essai-':'')+t;document.documentElement.classList.remove('locked');load();setInterval(()=>{if(!document.hidden)load()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})};
+let pass='';try{pass=localStorage.getItem('reveillon-acces')||''}catch(e){}
+if(/^r[0-9a-f]{32}$/.test(pass))enter(pass);
+$('gate').onsubmit=async e=>{e.preventDefault();const b=$('gate').querySelector('button'),v=$('gpass').value.trim().toLowerCase();if(!v||b.disabled)return;b.disabled=true;$('gmsg').textContent='Tonton vérifie…';
+ try{const E=new TextEncoder(),k=await crypto.subtle.importKey('raw',E.encode(v),'PBKDF2',false,['deriveBits']),d=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('reveillon-de-tonton'),iterations:600000},k,256),h=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(h.slice(0,32)===CHECK){const t='r'+h.slice(32);try{localStorage.setItem('reveillon-acces',t)}catch(x){}$('gpass').blur();$('gmsg').textContent='';enter(t);scrollTo(0,0)}else{$('gmsg').textContent="Ce n'est pas le bon mot de passe.";$('gpass').select()}}
+ catch(x){$('gmsg').textContent='Ouvre la page dans Safari ou Chrome pour entrer.'}
+ b.disabled=false};
 
 const PAIRS=[["Cassoulet","Choucroute"],["Foie gras","Pâté"],["Béret","Casquette"],["Rugby","Football"],["Champagne","Cidre"],["Huître","Moule"],["Pétanque","Bowling"],["Langouste","Crevette"],["Galette des rois","Bûche de Noël"],["Armagnac","Calvados"],["Saucisson","Chorizo"],["Tonton","Papi"],["Chocolatine","Croissant"],["Camping","Hôtel"],["Toulouse","Bordeaux"],["Baguette","Brioche"],["Tracteur","Camion"],["Canard","Poulet"],["Belle-mère","Voisine"],["Apéro","Goûter"],["Raclette","Fondue"],["Sieste","Grasse matinée"],["Accordéon","Guitare"],["Feu d'artifice","Pétard"],["Moustache","Barbe"],["2 CV","4L"],["Slip","Caleçon"],["Gueule de bois","Mal de mer"],["Karaoké","Chorale"],["Barbecue","Plancha"]];
 const rnd=n=>Math.floor(Math.random()*n);
