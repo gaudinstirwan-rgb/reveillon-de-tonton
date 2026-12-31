@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Le réveillon de tonton</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--night:#1a0f0a;--cream:#fbf4e6;--ink:#2a1a12;--red:#a51d2a;--gold:#f2c46d;--dim:#dccbb8;--slate:#22282a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--cream);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,#time b{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,12.5vw,76px)}
+h2{font-size:clamp(33px,9vw,46px)}
+h3{font-size:23px;line-height:1.25;margin:0;font-weight:700}
+p{margin:0 0 12px}
+header{position:relative;max-width:900px;margin:auto;text-align:center;padding:30px 16px 0}
+header h1{position:relative;z-index:1;text-shadow:0 2px 14px #000a}
+header .day{position:relative;z-index:1;margin:10px 0 0;color:var(--gold);font-size:19px}
+header img{display:block;width:calc(100% + 32px);height:auto;max-width:none;margin:-44px -16px 0;-webkit-mask:linear-gradient(#0000,#000 20%,#000 88%,#0000);mask:linear-gradient(#0000,#000 20%,#000 88%,#0000)}
+nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:-46px auto 30px}
+button,nav a{font:inherit;font-weight:500;color:var(--cream);background:#1a0f0acc;border:1px solid #f2c46d99;border-radius:6px;min-height:48px;padding:8px 14px;cursor:pointer;text-decoration:none;display:grid;place-items:center}
+button.main{background:var(--gold);color:#2a1705;border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:40px max(16px,calc(50vw - 360px))}
+.note{color:var(--dim);font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#minuit{text-align:center;padding-top:22px}
+#time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+#time b{display:block;font-size:clamp(52px,17vw,92px);font-variant-numeric:tabular-nums;color:var(--gold)}
+#party{justify-content:center}
+#menu{color:var(--ink);background:repeating-linear-gradient(90deg,#0000000d 0 1px,#0000 1px 3px),repeating-linear-gradient(#0000000d 0 1px,#0000 1px 3px),linear-gradient(90deg,#a51d2a94 50%,#0000 50%) 0 0/48px 48px,linear-gradient(#a51d2a94 50%,#0000 50%) 0 0/48px 48px,#fdf6ea;box-shadow:inset 0 26px 40px -22px #1a0f0acc,inset 0 -26px 40px -22px #1a0f0acc}
+#menu .intro,.course{background:var(--cream);border-radius:3px;box-shadow:0 2px 3px #3a0a0a40,0 14px 28px #3a0a0a59}
+#menu .intro{padding:22px 20px;text-align:center}
+#menu .intro p{margin:8px 0 0}
+#list{display:grid;gap:26px;margin-top:26px}
+.pic{position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:3px 3px 0 0;background:#24130b}
+.pic img,.pic svg{display:block;width:100%;height:100%;object-fit:cover}
+.shut .pic>:first-child{filter:blur(14px) brightness(.75);transform:scale(1.15)}
+.pic button{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;font-size:19px;padding:10px 22px}
+.txt{padding:20px 20px 24px;text-align:center}
+.txt ul{list-style:none;margin:14px 0 0;padding:0;font-size:21px;line-height:1.3;font-weight:500}
+.txt li+li{margin-top:10px}
+.txt .wine{color:var(--red);font-weight:700}
+.txt .say{margin:16px 0 0;color:#6b5142;font-style:italic}
+#menu .row{justify-content:center}
+#menu #all{background:var(--red);border-color:var(--red);color:#fff}
+#quiz{background:var(--slate) radial-gradient(ellipse at 20% 10%,#ffffff17,#0000 55%)}
+#quiz h2{margin-bottom:8px}
+#opts{display:grid;gap:10px;margin:16px 0}
+#opts button{place-items:center start;text-align:left;background:#ffffff0f;border-color:#fbf4e680;font-size:19px}
+#opts button:disabled{cursor:default;color:var(--dim)}
+#opts .ok:disabled{background:#d9efc4;color:#17310a;border-color:#d9efc4}
+#opts .ko:disabled{background:#f6c6c2;color:#4a0b0b;border-color:#f6c6c2}
+#missions{background:var(--red)}
+#missions h2{margin-bottom:10px}
+#missions button:not(.main){background:#0000;border-color:#fbf4e6b3}
+#missions .note{color:var(--cream)}
+#card{background:var(--cream);color:var(--ink);border-radius:3px;box-shadow:0 12px 24px #3a000066;padding:26px 20px;min-height:150px;display:grid;align-content:center;text-align:center;font-size:23px;font-weight:500;line-height:1.3;margin-top:16px}
+footer{padding:22px 16px 34px;text-align:center;color:var(--dim);font-size:15px}
+[hidden]{display:none!important}
+.conf{position:fixed;top:-24px;width:11px;height:18px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(900deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.conf{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Le réveillon de tonton</h1>
+<p class="day">31 décembre 2026</p>
+<img src="img/tonton.webp" width="1100" height="1370" alt="Un canard blanc coiffé d'un béret, foulard rouge au cou, attablé près de la cheminée devant des huîtres, du saucisson et une coupe de champagne">
+<nav aria-label="Rubriques"><a href="#menu">Le menu</a><a href="#quiz">Le quiz</a><a href="#missions">Missions</a></nav>
+</header>
+<main>
+
+<section id="minuit" class="band">
+<h2 id="cdt">Minuit approche</h2>
+<div id="time"><span><b id="hh">0</b>heures</span><span><b id="mm">0</b>minutes</span><span><b id="ss">0</b>secondes</span></div>
+<div class="row" id="party" hidden><button class="main" id="boom">Envoyer les cotillons</button></div>
+</section>
+
+<section id="menu" class="band">
+<div class="intro"><h2>À table !</h2><p>Quatre services. Soulève la cloche quand le plat arrive, pas avant.</p></div>
+<div id="list"></div>
+<div class="row"><button id="all"></button></div>
+</section>
+
+<section id="quiz" class="band">
+<h2>Le quiz du Gascon</h2>
+<p class="note" id="qn"></p>
+<h3 id="qt" tabindex="-1"></h3>
+<div id="opts"></div>
+<p id="why" aria-live="polite"></p>
+<button class="main" id="next"></button>
+</section>
+
+<section id="missions" class="band">
+<h2>Missions secrètes</h2>
+<p>Tire une mission, accomplis-la avant le dessert, et surtout ne te fais pas repérer.</p>
+<div id="card" aria-live="polite"></div>
+<div class="row"><button class="main" id="draw"></button><button id="hide"></button><button id="win">Réussie</button><button id="lose">Grillé !</button></div>
+<p class="note" id="tally" style="margin:14px 0 0"></p>
+</section>
+</main>
+<footer>Photos d'illustration créées par IA. Le vrai canard est en cuisine.</footer>
+<script>
+{
+const CROWN=`<svg viewBox="0 0 600 400" role="img" aria-label="Une couronne dorée de galette des rois"><defs><radialGradient id="bg" cx=".5" cy=".55" r=".7"><stop stop-color="#8c4a1c"/><stop offset="1" stop-color="#24130b"/></radialGradient><linearGradient id="g" x2="1"><stop stop-color="#a8691a"/><stop offset=".25" stop-color="#ffe49a"/><stop offset=".5" stop-color="#d99a35"/><stop offset=".72" stop-color="#fff0b8"/><stop offset="1" stop-color="#97590f"/></linearGradient><linearGradient id="k" x2="1"><stop stop-color="#5f360a"/><stop offset=".5" stop-color="#99641c"/><stop offset="1" stop-color="#5f360a"/></linearGradient></defs><rect width="600" height="400" fill="url(#bg)"/><g fill="#ffca73"><circle cx="70" cy="80" r="26" opacity=".18"/><circle cx="150" cy="40" r="16" opacity=".25"/><circle cx="520" cy="70" r="30" opacity=".16"/><circle cx="450" cy="36" r="14" opacity=".28"/><circle cx="560" cy="180" r="18" opacity=".16"/><circle cx="36" cy="200" r="15" opacity=".2"/></g><ellipse cx="300" cy="318" rx="190" ry="34" fill="#0007"/><path d="M150 180L205 130L250 172L300 112L350 172L395 130L450 180V280H150Z" fill="url(#k)"/><path d="M140 285L122 140L200 212L232 112L300 208L368 112L400 212L478 140L460 285C420 330 180 330 140 285Z" fill="url(#g)" stroke="#7a4708" stroke-width="2"/><path d="M137 258C190 300 410 300 463 258" fill="none" stroke="#8a530f" stroke-width="4"/><g fill="#b3202c" stroke="#7a4708" stroke-width="2"><circle cx="190" cy="262" r="10"/><circle cx="300" cy="270" r="14"/><circle cx="410" cy="262" r="10"/></g><g fill="#fff0b8" stroke="#97590f" stroke-width="2"><circle cx="122" cy="136" r="11"/><circle cx="232" cy="106" r="12"/><circle cx="368" cy="106" r="12"/><circle cx="478" cy="136" r="11"/></g></svg>`;
+const MENU=[
+{t:"L'apéro",img:'apero',alt:"Cocktail old fashioned, champagne, trois saucissons et huîtres sur glace",d:["Cocktail old fashioned","Sélection de trois saucissons","Champagne","Quelques huîtres"],s:"On goûte les trois saucissons, sinon les autres se vexent."},
+{t:"Les entrées",img:'entrees',alt:"Langouste entière, Saint-Jacques flambées et huîtres chaudes",d:["Deux Saint-Jacques flambées au calvados","Huîtres chaudes","Langouste entière"],w:"Vin blanc",s:"On éloigne les serviettes et les moustaches des flammes."},
+{t:"Le plat",img:'plat',alt:"Chapon rôti entouré de foie gras et de pommes de terre",d:["Chapon au foie gras","Pommes de terre"],w:"Vin rouge",s:"Le régime commence en février. On n'a pas dit de quelle année."},
+{t:"Le dessert",d:["Galette des rois"],w:"Assortiment de spiritueux",s:"Celui qui a la fève évite de l'avaler, et débarrasse."}
+];
+const QUIZ=[
+["À Toulouse, tu entres dans une boulangerie. Tu demandes…",["Un pain au chocolat","Une chocolatine","Un petit pain"],1,"Et on ne rouvrira pas le débat à table."],
+["Que dit-on quand on lâche un « Boudu ! » ?",["Bon Dieu !","Bonne nuit !","Bon appétit !"],0,"« Boudu con » est la version de luxe."],
+["Laquelle de ces villes ne revendique pas le vrai cassoulet ?",["Castelnaudary","Carcassonne","Bordeaux"],2,"Castelnaudary, Carcassonne et Toulouse se le disputent."],
+["Le caissier te propose « une poche ». C'est…",["Un café","Un sac","Une remise"],1,"Un sac, tout simplement."],
+["Je suis « espanté ». Je suis…",["Stupéfait","Épuisé","Affamé"],0,"De l'occitan « espantar », étonner."],
+["Le béret dit basque vient d'abord des bergers…",["Du Béarn","De Bretagne","D'Auvergne"],0,"Du Béarn. À annoncer avec prudence si un Basque est à table."],
+["Quel roi de France est né à Pau ?",["Louis XIV","François Ier","Henri IV"],2,"Le roi de la poule au pot, né en 1553."],
+["Tu as « quillé » le ballon. Où est-il ?",["Crevé","Coincé en hauteur","Dans le but"],1,"Dans l'arbre ou sur le toit, en général."],
+["Dans la course landaise, que fait l'écarteur ?",["Il esquive la vache","Il monte la vache","Il trait la vache"],0,"Au tout dernier moment, et avec élégance."],
+["« Ça me daille » veut dire…",["Ça me plaît","Ça me fait rire","Ça m'embête"],2,"À utiliser au moment de la vaisselle."]
+];
+const MISSIONS=["Place le mot « cassoulet » dans une conversation qui n'a rien à voir.","Fais dire « chocolatine » à quelqu'un sans prononcer le mot toi-même.","Convaincs un convive que le béret revient très fort à la mode.","Lance un « Macarel ! » très convaincu quand on sert le prochain plat.","Fais trinquer toute la table en l'honneur du canard.","Obtiens que quelqu'un te raconte ses vacances de 2010.","Parle avec l'accent du Sud-Ouest pendant deux minutes. Si tu l'as déjà, prends l'accent parisien.","Fais chanter au moins trois personnes en même temps.","Complimente le pain comme si c'était un grand cru.","Échange discrètement ta serviette avec celle de ton voisin.","Lance un débat passionné : beurre ou graisse de canard ?","Fais applaudir la cuisine sans demander d'applaudir.","Commence une phrase par « Comme disait mon grand-père… » et invente un proverbe.","Persuade quelqu'un de t'apprendre un pas de danse.","Fais une photo où tout le monde imite le canard.","Glisse trois termes de rugby dans la même conversation."];
+const $=i=>document.getElementById(i),KEY='reveillon-tonton';
+const st={open:[],q:0,score:0,pick:null,m:null,show:false,seen:[],won:0,lost:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const MID=new Date(2027,0,1);
+const menu=()=>{
+ $('list').innerHTML=MENU.map((c,i)=>{const o=st.open.includes(i);return `<article class="course ${o?'':'shut'}" id="plat${i}"><div class="pic">${c.img?`<img src="img/${c.img}.webp" width="1100" height="733" alt="${o?c.alt:''}">`:CROWN}${o?'':`<button class="main" data-i="${i}" aria-label="Soulever la cloche : ${c.t}">Soulever la cloche</button>`}</div><div class="txt"><h2>${c.t}</h2>${o?`<ul>${c.d.map(x=>`<li>${x}</li>`).join('')}${c.w?`<li class="wine">${c.w}</li>`:''}</ul><p class="say">${c.s}</p>`:''}</div></article>`}).join('');
+ $('all').textContent=st.open.length===MENU.length?'Remettre les cloches':'Voir tout le menu'};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.open.push(+b.dataset.i);save();menu()};
+$('all').onclick=()=>{st.open=st.open.length===MENU.length?[]:MENU.map((_,i)=>i);save();menu()};
+
+const quiz=()=>{const done=st.q>=QUIZ.length;$('opts').hidden=done;
+ if(done){const s=st.score;$('qn').textContent='Résultat';$('qt').textContent=`${s} sur ${QUIZ.length}`;
+  $('why').textContent=s>=9?"Gascon pur jus. On te confie la découpe du magret.":s>=6?"Belle troisième mi-temps. Le béret te va bien.":s>=3?"Touriste sympathique. Reprends du pain et écoute les anciens.":"Tu as dit « pain au chocolat », avoue.";
+  $('next').textContent='Rejouer';$('next').hidden=false;return}
+ const [t,o,a,w]=QUIZ[st.q],p=st.pick!==null;
+ $('qn').textContent=`Question ${st.q+1} sur ${QUIZ.length}`;$('qt').textContent=t;
+ $('opts').innerHTML=o.map((x,i)=>`<button data-i="${i}" ${p?'disabled':''} class="${p&&i===a?'ok':p&&i===st.pick?'ko':''}">${x}</button>`).join('');
+ $('why').textContent=p?(st.pick===a?'Bien vu ! ':'Raté ! ')+w:'';
+ $('next').hidden=!p;$('next').textContent=st.q===QUIZ.length-1?'Voir mon score':'Question suivante'};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||st.pick!==null)return;st.pick=+b.dataset.i;if(st.pick===QUIZ[st.q][2])st.score++;save();quiz();$('next').focus({preventScroll:true})};
+$('next').onclick=()=>{if(st.q>=QUIZ.length){st.q=0;st.score=0}else st.q++;st.pick=null;save();quiz();$('qt').focus({preventScroll:true})};
+
+const mission=()=>{const on=st.m!==null;
+ $('card').textContent=on?(st.show?MISSIONS[st.m]:'Mission cachée. Personne ne regarde ? Tu peux la relire.'):'Pas de mission en cours. Mets-toi à l\'abri des regards.';
+ $('draw').textContent=on?'Changer de mission':'Tirer une mission';$('hide').textContent=st.show?'Cacher':'Relire';
+ for(const i of ['hide','win','lose'])$(i).hidden=!on;
+ $('tally').textContent=st.won+st.lost?`Réussies : ${st.won}. Grillées : ${st.lost}.`:''};
+$('draw').onclick=()=>{let left=MISSIONS.map((_,i)=>i).filter(i=>!st.seen.includes(i));if(!left.length){st.seen=[];left=MISSIONS.map((_,i)=>i).filter(i=>i!==st.m)}
+ st.m=left[Math.floor(Math.random()*left.length)];st.seen.push(st.m);st.show=true;save();mission()};
+$('hide').onclick=()=>{st.show=!st.show;save();mission()};
+$('win').onclick=()=>{st.won++;st.m=null;save();mission();confetti(30)};
+$('lose').onclick=()=>{st.lost++;st.m=null;save();mission()};
+
+const confetti=n=>{for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:${['#ffd467','#c8232f','#fffdf6','#3f74c9'][i%4]};--dx:${Math.random()*160-80}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()}s`;d.onanimationend=()=>d.remove();document.body.append(d)}};
+$('boom').onclick=()=>confetti(90);
+let was=null;
+const tick=()=>{const left=Math.ceil((MID-new Date())/1000),over=left<=0;
+ if(over!==was){$('time').hidden=over;$('party').hidden=!over;$('cdt').textContent=over?'Bonne année 2027 !':'Minuit approche';if(over)confetti(120);was=over}
+ if(!over){$('hh').textContent=Math.floor(left/3600);$('mm').textContent=String(Math.floor(left/60)%60).padStart(2,'0');$('ss').textContent=String(left%60).padStart(2,'0')}};
+menu();quiz();mission();tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
