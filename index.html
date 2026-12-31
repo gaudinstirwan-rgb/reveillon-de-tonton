@@ -20,10 +20,11 @@ header{position:relative;max-width:900px;margin:auto;text-align:center;padding:3
 header h1{position:relative;z-index:1;text-shadow:0 2px 14px #000a}
 header .day{position:relative;z-index:1;margin:10px 0 0;color:var(--gold);font-size:19px}
 header img{display:block;width:calc(100% + 32px);height:auto;max-width:none;margin:-44px -16px 0;-webkit-mask:linear-gradient(#0000,#000 20%,#000 88%,#0000);mask:linear-gradient(#0000,#000 20%,#000 88%,#0000)}
-nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:-46px auto 30px}
+nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:640px;margin:-46px auto 30px}
 button,nav a{font:inherit;font-weight:500;color:var(--cream);background:#1a0f0acc;border:1px solid #f2c46d99;border-radius:6px;min-height:48px;padding:8px 14px;cursor:pointer;text-decoration:none;display:grid;place-items:center}
 button.main{background:var(--gold);color:#2a1705;border-color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(min-width:600px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .band{padding:40px max(16px,calc(50vw - 360px))}
 .note{color:var(--dim);font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -47,6 +48,21 @@ button.main{background:var(--gold);color:#2a1705;border-color:var(--gold)}
 .txt .say{margin:16px 0 0;color:#6b5142;font-style:italic}
 #menu .row{justify-content:center}
 #menu #all{background:var(--red);border-color:var(--red);color:#fff}
+#white{color-scheme:light;background:var(--cream);color:var(--ink);text-align:center}
+#white h2{margin-bottom:10px}
+#white .note{color:#6b5142}
+#white button{background:#0000;color:var(--ink);border-color:#2a1a1280}
+#white button.main{background:var(--red);border-color:var(--red);color:#fff}
+#white :focus-visible,#menu :focus-visible{outline-color:#2a1a12}
+#white .row{justify-content:center}
+#wcount{display:grid;grid-template-columns:56px minmax(0,150px) 56px;gap:8px;justify-content:center;align-items:center;margin:18px 0}
+#wcount b{font:400 60px/1 "Yeseva One",Georgia,serif;color:var(--red);display:block}
+#wcount button{font-size:28px;line-height:1;padding:0;min-height:56px}
+#white label{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;text-align:left}
+#white input{width:24px;height:24px;flex:none;accent-color:var(--red)}
+#wcard{background:#fff;border-radius:3px;box-shadow:0 2px 3px #3a0a0a33,0 12px 24px #3a0a0a40;padding:26px 18px;min-height:210px;display:grid;align-content:center;margin-top:16px}
+#wcard p{margin:0}
+#wcard b{font:400 clamp(34px,10vw,48px)/1.1 "Yeseva One",Georgia,serif;color:var(--red);display:block;margin:10px 0;text-wrap:balance}
 #quiz{background:var(--slate) radial-gradient(ellipse at 20% 10%,#ffffff17,#0000 55%)}
 #quiz h2{margin-bottom:8px}
 #opts{display:grid;gap:10px;margin:16px 0}
@@ -71,7 +87,7 @@ footer{padding:22px 16px 34px;text-align:center;color:var(--dim);font-size:15px}
 <h1>Le réveillon de tonton</h1>
 <p class="day">31 décembre 2026</p>
 <img src="img/tonton.webp" width="1100" height="1370" alt="Un canard blanc coiffé d'un béret, foulard rouge au cou, attablé près de la cheminée devant des huîtres, du saucisson et une coupe de champagne">
-<nav aria-label="Rubriques"><a href="#menu">Le menu</a><a href="#quiz">Le quiz</a><a href="#missions">Missions</a></nav>
+<nav aria-label="Rubriques"><a href="#menu">Le menu</a><a href="#white">Mister White</a><a href="#quiz">Le quiz</a><a href="#missions">Missions</a></nav>
 </header>
 <main>
 
@@ -85,6 +101,15 @@ footer{padding:22px 16px 34px;text-align:center;color:var(--dim);font-size:15px}
 <div class="intro"><h2>À table !</h2><p>Quatre services. Soulève la cloche quand le plat arrive, pas avant.</p></div>
 <div id="list"></div>
 <div class="row"><button id="all"></button></div>
+</section>
+
+<section id="white" class="band">
+<h2>Mister White</h2>
+<p>Tout le monde reçoit le même mot, sauf un. À vous de démasquer l'intrus.</p>
+<div id="wset"><div id="wcount"><button id="wless" aria-label="Un joueur de moins">−</button><span><b id="wn"></b>joueurs</span><button id="wmore" aria-label="Un joueur de plus">+</button></div>
+<label for="wnear"><input type="checkbox" id="wnear"> Mode vicieux : l'intrus reçoit un mot voisin, sans savoir que c'est lui</label></div>
+<div id="wcard" aria-live="polite"></div>
+<div class="row"><button class="main" id="wgo"></button><button id="wstop">Arrêter la partie</button></div>
 </section>
 
 <section id="quiz" class="band">
@@ -128,7 +153,7 @@ const QUIZ=[
 ];
 const MISSIONS=["Place le mot « cassoulet » dans une conversation qui n'a rien à voir.","Fais dire « chocolatine » à quelqu'un sans prononcer le mot toi-même.","Convaincs un convive que le béret revient très fort à la mode.","Lance un « Macarel ! » très convaincu quand on sert le prochain plat.","Fais trinquer toute la table en l'honneur du canard.","Obtiens que quelqu'un te raconte ses vacances de 2010.","Parle avec l'accent du Sud-Ouest pendant deux minutes. Si tu l'as déjà, prends l'accent parisien.","Fais chanter au moins trois personnes en même temps.","Complimente le pain comme si c'était un grand cru.","Échange discrètement ta serviette avec celle de ton voisin.","Lance un débat passionné : beurre ou graisse de canard ?","Fais applaudir la cuisine sans demander d'applaudir.","Commence une phrase par « Comme disait mon grand-père… » et invente un proverbe.","Persuade quelqu'un de t'apprendre un pas de danse.","Fais une photo où tout le monde imite le canard.","Glisse trois termes de rugby dans la même conversation."];
 const $=i=>document.getElementById(i),KEY='reveillon-tonton';
-const st={open:[],q:0,score:0,pick:null,m:null,show:false,seen:[],won:0,lost:0};
+const st={open:[],q:0,score:0,pick:null,m:null,show:false,seen:[],won:0,lost:0,w:null,wn:6,wnear:false,wseen:[]};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const MID=new Date(2027,0,1);
@@ -161,13 +186,36 @@ $('hide').onclick=()=>{st.show=!st.show;save();mission()};
 $('win').onclick=()=>{st.won++;st.m=null;save();mission();confetti(30)};
 $('lose').onclick=()=>{st.lost++;st.m=null;save();mission()};
 
+const PAIRS=[["Cassoulet","Choucroute"],["Foie gras","Pâté"],["Béret","Casquette"],["Rugby","Football"],["Champagne","Cidre"],["Huître","Moule"],["Pétanque","Bowling"],["Langouste","Crevette"],["Galette des rois","Bûche de Noël"],["Armagnac","Calvados"],["Saucisson","Chorizo"],["Tonton","Papi"],["Chocolatine","Croissant"],["Camping","Hôtel"],["Toulouse","Bordeaux"],["Baguette","Brioche"],["Tracteur","Camion"],["Canard","Poulet"],["Belle-mère","Voisine"],["Apéro","Goûter"],["Raclette","Fondue"],["Sieste","Grasse matinée"],["Accordéon","Guitare"],["Feu d'artifice","Pétard"],["Moustache","Barbe"],["2 CV","4L"],["Slip","Caleçon"],["Gueule de bois","Mal de mer"],["Karaoké","Chorale"],["Barbecue","Plancha"]];
+const rnd=n=>Math.floor(Math.random()*n);
+const white=()=>{const g=st.w,p=g&&g.step<g.n;$('wset').hidden=!!g;$('wcard').hidden=!g;$('wstop').hidden=!g||g.end;$('wn').textContent=st.wn;$('wnear').checked=st.wnear;
+ if(!g){$('wgo').textContent='Distribuer les mots';return}
+ const odd=g.near?`L'intrus avait « ${g.bad} ».`:"Démasqué, Mister White peut encore gagner s'il devine le mot.";
+ if(p&&!g.see){$('wcard').innerHTML=`<p>Passe le téléphone au</p><b>Joueur ${g.step+1}</b><p class="note">Les autres regardent ailleurs.</p>`;$('wgo').textContent='Voir mon mot'}
+ else if(p){const w=g.step===g.odd;$('wcard').innerHTML=w&&!g.near?`<p>Pas de mot pour toi. Tu es</p><b>Mister White</b><p class="note">Écoute les autres, et bluffe.</p>`:`<p>Ton mot</p><b>${w?g.bad:g.word}</b><p class="note">Retiens-le et garde un visage normal.</p>`;$('wgo').textContent="C'est vu, je cache"}
+ else if(!g.end){$('wcard').innerHTML=`<p>C'est parti, on commence par le</p><b>Joueur ${g.first+1}</b><p>Chacun son tour, dites un seul mot qui évoque le vôtre. Après deux tours de table, comptez jusqu'à trois et montrez l'intrus du doigt.</p>`;$('wgo').textContent="Révéler l'intrus"}
+ else{$('wcard').innerHTML=`<p>L'intrus était le</p><b>Joueur ${g.odd+1}</b><p>Le mot était « ${g.word} ». ${odd}</p>`;$('wgo').textContent='Nouvelle partie'}};
+$('wless').onclick=()=>{st.wn=Math.max(3,st.wn-1);save();white()};
+$('wmore').onclick=()=>{st.wn=Math.min(20,st.wn+1);save();white()};
+$('wnear').onchange=e=>{st.wnear=e.target.checked;save()};
+$('wstop').onclick=()=>{st.w=null;save();white()};
+$('wgo').onclick=()=>{const g=st.w;
+ if(!g){let l=PAIRS.map((_,i)=>i).filter(i=>!st.wseen.includes(i));if(!l.length){st.wseen=[];l=PAIRS.map((_,i)=>i)}
+  const k=l[rnd(l.length)],f=rnd(2),odd=rnd(st.wn);st.wseen.push(k);
+  st.w={n:st.wn,near:st.wnear,word:PAIRS[k][f],bad:PAIRS[k][1-f],odd,first:(odd+1+rnd(st.wn-1))%st.wn,step:0,see:false,end:false}}
+ else if(g.step<g.n){if(g.see)g.step++;g.see=!g.see}
+ else if(!g.end)g.end=true;
+ else st.w=null;
+ save();white()};
+
 const confetti=n=>{for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:${['#ffd467','#c8232f','#fffdf6','#3f74c9'][i%4]};--dx:${Math.random()*160-80}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()}s`;d.onanimationend=()=>d.remove();document.body.append(d)}};
 $('boom').onclick=()=>confetti(90);
 let was=null;
 const tick=()=>{const left=Math.ceil((MID-new Date())/1000),over=left<=0;
  if(over!==was){$('time').hidden=over;$('party').hidden=!over;$('cdt').textContent=over?'Bonne année 2027 !':'Minuit approche';if(over)confetti(120);was=over}
  if(!over){$('hh').textContent=Math.floor(left/3600);$('mm').textContent=String(Math.floor(left/60)%60).padStart(2,'0');$('ss').textContent=String(left%60).padStart(2,'0')}};
-menu();quiz();mission();tick();setInterval(tick,1000);
+if(st.w)st.w.see=false;
+menu();white();quiz();mission();tick();setInterval(tick,1000);
 }
 </script>
 </body>
